@@ -19,6 +19,11 @@ create table if not exists public.admins (
   email text primary key
 );
 
+-- Permisos de la API (por si el proyecto no los da solo). RLS decide qué fila puede tocar cada uno.
+grant usage on schema public to anon, authenticated;
+grant select on public.docs to anon, authenticated;
+grant insert, update, delete on public.docs to authenticated;
+
 alter table public.docs enable row level security;
 alter table public.admins enable row level security;  -- sin políticas: nadie la lee desde la app
 
